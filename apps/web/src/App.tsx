@@ -12,6 +12,7 @@ import { homeOf, useT } from "./i18n";
 import { handOver } from "@kibitzo/chess-book-reader";
 import { LanguagePicker } from "./LanguagePicker";
 import { DemoVideo, NewBadge, readerIsNew } from "./Demo";
+import { EngineAnalysis } from "./EngineAnalysis";
 // src/ort/ is synced from onnxruntime-web by scripts/sync-ort.mjs
 // (predev/prebuild); ?url makes Vite emit the files as hashed assets.
 import ortMjsUrl from "./ort/ort-wasm-simd-threaded.mjs?url";
@@ -419,6 +420,7 @@ export default function App({ lang }: { lang: string }) {
               </div>
             )}
             {legality && <div className="warning">{legality}</div>}
+            <EngineAnalysis fen={fen} disabled={!!legality} />
 
             <label className="fen-label">{t("fen")}</label>
             <div className="fen-row">
