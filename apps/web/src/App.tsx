@@ -12,6 +12,7 @@ import { homeOf, useT } from "./i18n";
 import { handOver } from "@kibitzo/chess-book-reader";
 import { LanguagePicker } from "./LanguagePicker";
 import { DemoVideo, NewBadge, readerIsNew } from "./Demo";
+import { EngineAnalysis } from "./EngineAnalysis";
 // src/ort/ is synced from onnxruntime-web by scripts/sync-ort.mjs
 // (predev/prebuild); ?url makes Vite emit the files as hashed assets.
 import ortMjsUrl from "./ort/ort-wasm-simd-threaded.mjs?url";
@@ -66,6 +67,9 @@ type Phase =
       placement: string;
       flipped: boolean;
       turn: "w" | "b";
+      enPassant: string;
+      halfmove: number;
+      fullmove: number;
       /** Castling rights the user switched off (letters of "KQkq"). The rest follow from where the kings and rooks stand. */
       noCastling: string;
       imageUrl: string | null;
@@ -124,6 +128,9 @@ export default function App({ lang }: { lang: string }) {
           placement: oriented.placement,
           flipped: oriented.orientation === "black",
           turn: "w",
+          enPassant: "-",
+          halfmove: 0,
+          fullmove: 1,
           noCastling: "",
           imageUrl: URL.createObjectURL(blob),
           read: { placement: oriented.placement, flipped: oriented.orientation === "black" },
@@ -146,7 +153,7 @@ export default function App({ lang }: { lang: string }) {
   /** No picture: the editor alone, on the starting position. (fenshot.com/#setup opens it directly.) */
   const setUp = useCallback(() => {
     setTool("move");
-    setPhase({ kind: "result", scan: null, placement: START, flipped: false, turn: "w", noCastling: "", imageUrl: null, read: null });
+    setPhase({ kind: "result", scan: null, placement: START, flipped: false, turn: "w", enPassant: "-", halfmove: 0, fullmove: 1, noCastling: "", imageUrl: null, read: null });
     count("setup");
   }, []);
   useEffect(() => {
@@ -189,7 +196,7 @@ export default function App({ lang }: { lang: string }) {
   /** The rights the position allows (king and rook at home), less those the user switched off. */
   const possible = result ? inferCastling(result.placement).replace("-", "") : "";
   const castling = [...possible].filter((c) => !result?.noCastling.includes(c)).join("") || "-";
-  const fen = result ? `${result.placement} ${result.turn} ${castling} - 0 1` : null;
+  const fen = result ? `${result.placement} ${result.turn} ${castling} ${result.enPassant || "-"} ${result.halfmove} ${result.fullmove}` : null;
   const legality = useMemo(() => {
     if (!fen) return null;
     try {
@@ -225,11 +232,11 @@ export default function App({ lang }: { lang: string }) {
     setPhase({ ...result, noCastling: result.noCastling.includes(right) ? result.noCastling.replace(right, "") : result.noCastling + right });
   };
   /** Back to the board as fenshot read it: pieces, the side at the bottom, White to move, every castling right the board allows. */
-  const changedSinceRead = !!result?.read && (result.placement !== result.read.placement || result.flipped !== result.read.flipped || result.turn !== "w" || result.noCastling !== "");
+  const changedSinceRead = !!result?.read && (result.placement !== result.read.placement || result.flipped !== result.read.flipped || result.turn !== "w" || result.noCastling !== "" || result.enPassant !== "-" || result.halfmove !== 0 || result.fullmove !== 1);
   const backToRead = () => {
     if (!result?.read) return;
     count("back-to-read");
-    setPhase({ ...result, placement: result.read.placement, flipped: result.read.flipped, turn: "w", noCastling: "" });
+    setPhase({ ...result, placement: result.read.placement, flipped: result.read.flipped, turn: "w", enPassant: "-", halfmove: 0, fullmove: 1, noCastling: "" });
   };
   const spareLabels = (side: "white" | "black") => ({ move: t("moveTool"), erase: t("eraseTool"), side: t(side) });
   const carry = (piece: Parameters<BoardHandle["carry"]>[0], e: PointerEvent) => boardRef.current?.carry(piece, e);
@@ -419,6 +426,7 @@ export default function App({ lang }: { lang: string }) {
               </div>
             )}
             {legality && <div className="warning">{legality}</div>}
+            <EngineAnalysis fen={fen} disabled={!!legality} />
 
             <label className="fen-label">{t("fen")}</label>
             <div className="fen-row">
@@ -457,6 +465,15 @@ export default function App({ lang }: { lang: string }) {
                       {t("black")}
                     </button>
                   </div>
+                </div>
+                <div className="control-group fen-metadata">
+                  <span className="control-label">Metadados FEN</span>
+                  <div className="fen-metadata-grid">
+                    <label><span>En passant</span><input aria-label="Casa en passant" value={result.enPassant} maxLength={2} placeholder="-" onChange={(e) => { const value = e.target.value.trim().toLowerCase(); if (value === "" || value === "-" || /^[a-h][36]$/.test(value)) setPhase({ ...result, enPassant: value }); }} /></label>
+                    <label><span>Meio-lances</span><input aria-label="Contador de meio-lances" type="number" min={0} max={9999} value={result.halfmove} onChange={(e) => { const value = Number(e.target.value); if (Number.isInteger(value) && value >= 0 && value <= 9999) setPhase({ ...result, halfmove: value }); }} /></label>
+                    <label><span>Número do lance</span><input aria-label="Número do lance" type="number" min={1} max={9999} value={result.fullmove} onChange={(e) => { const value = Number(e.target.value); if (Number.isInteger(value) && value >= 1 && value <= 9999) setPhase({ ...result, fullmove: value }); }} /></label>
+                  </div>
+                  <p className="fen-metadata-help">Esses valores não podem ser deduzidos com segurança apenas pela imagem. Informe-os quando souber o histórico da partida.</p>
                 </div>
                 <div className="control-group castling-group">
                   <span className="control-label">{t("castling")}</span>

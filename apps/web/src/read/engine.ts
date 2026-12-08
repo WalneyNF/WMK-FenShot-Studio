@@ -1,6 +1,6 @@
 /**
  * Stockfish for the reader's board: one engine in a worker, started the first time the reader asks for it
- * (1.8 MB, public/engine). `watch` searches a position and tells what it thinks as it goes deeper; the function it
+ * Full single-thread WASM, public/engine. `watch` searches a position and tells what it thinks as it goes deeper; the function it
  * returns stops the search. One position at a time: a new watch ends the one before.
  */
 export interface Thought {
@@ -13,7 +13,7 @@ export interface Thought {
   line: string[];
 }
 
-const ENGINE_URL = "/engine/stockfish-19-lite-single.js";
+const ENGINE_URL = `${import.meta.env.BASE_URL}engine/stockfish-19-single.js`;
 const DEPTH = 20, MOVETIME_MS = 6000;
 let worker: Worker | null = null;
 let ready: Promise<Worker> | null = null;
