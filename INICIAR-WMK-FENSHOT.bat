@@ -1,5 +1,6 @@
 @echo off
 setlocal
+set "PATH=D:\ONE\nodejs;%PATH%"
 cd /d "%~dp0"
 echo ==========================================
 echo   WMK FenShot Studio - Inicializador
