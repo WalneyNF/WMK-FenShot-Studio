@@ -5,6 +5,7 @@ import { currentLang, loadStrings, StringsContext } from "./i18n";
 import "./app.css";
 
 const lang = currentLang();
+document.documentElement.lang = lang;
 
 void loadStrings(lang).then((strings) => {
   createRoot(document.getElementById("root")!).render(
