@@ -1,6 +1,16 @@
-# fenshot
+# WMK FenShot Studio
 
 **Screenshot in. FEN out.**
+## WMK FenShot Studio — instalação local no Windows
+
+Este fork adiciona análise com Stockfish 19 Full WASM, edição dos metadados FEN e inicialização local no Windows.
+
+**Instalação em `D:\Ferramentas`:** consulte [docs/INSTALACAO-WINDOWS.md](docs/INSTALACAO-WINDOWS.md). A branch de desenvolvimento atual é `wmk/studio-m1-engine`.
+
+Depois da instalação, use `INICIAR-WMK-FENSHOT.bat` para iniciar o servidor local.
+
+---
+
 
 A free, offline, open-source alternative to chessvision.ai: chess screenshot to FEN in your browser, plus a browser extension that reads any board on screen, and whole games from move lists, in one click.
 
