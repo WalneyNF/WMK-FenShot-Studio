@@ -92,20 +92,20 @@ Não apresentar metadados presumidos como se fossem informação reconhecida pel
 
 ## 6. Stockfish 19 WASM Full
 
-A versão atual do leitor utiliza `stockfish-19-lite-single`. A meta é adotar a build **Full single-thread** de Stockfish.js 19, mantendo o motor isolado em Worker e compartilhando o serviço entre o leitor e o scanner.
+A aplicação utiliza `stockfish-19-single.js` e `stockfish-19-single.wasm`, build **Full single-thread** da release v19.0.1 de Stockfish.js. O motor roda em Worker e é compartilhado entre o leitor e o scanner.
 
 ### Distribuição e desempenho
 
-A release v19.0.0 de `nmrugg/stockfish.js` publica:
-- `stockfish-19.js`;
-- `stockfish-19.wasm` (aprox. 99 MB).
+A release v19.0.1 de `nmrugg/stockfish.js` publica:
+- `stockfish-19-single.js` (loader do Worker);
+- `stockfish-19-single.wasm` (aprox. 95 MiB).
 
 O WASM não deve ser adicionado cegamente ao Git como arquivo binário gigante. A implementação deverá:
 1. manter os arquivos de engine fora do bundle principal;
 2. carregar sob demanda, com progresso e tratamento de falha;
 3. verificar tamanho/hash da distribuição antes de ativar a engine;
 4. permitir instalação local dos assets para execução offline;
-5. oferecer instruções para obter os assets da release oficial e copiá-los para `apps/web/public/engine/full/`;
+5. oferecer instruções para obter os assets da release oficial e baixá-los para `apps/web/public/engine/`;
 6. nunca fazer fallback silencioso para Lite: a interface deve informar qual build está ativa;
 7. iniciar com 1 thread na versão single-thread e expor opções suportadas pelo build;
 8. interromper a busca ao trocar FEN, fechar o painel ou iniciar outra análise.
@@ -174,7 +174,7 @@ Opções planejadas: profundidade, tempo, MultiPV, Threads (limitado ao suportad
 
 - Projeto base: https://github.com/WalneyNF/fenshot
 - Stockfish.js: https://github.com/nmrugg/stockfish.js
-- Release Stockfish.js 19: https://github.com/nmrugg/stockfish.js/releases/tag/v19.0.0
+- Release Stockfish.js 19: https://github.com/nmrugg/stockfish.js/releases/tag/v19.0.1
 - Stockfish oficial: https://github.com/official-stockfish/Stockfish
 - chess.js: https://github.com/WalneyNF/chess.js
 
