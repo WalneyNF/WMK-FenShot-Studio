@@ -13,7 +13,7 @@ export interface Thought {
   line: string[];
 }
 
-const ENGINE_URL = "/engine/stockfish-19-lite-single.js";
+const ENGINE_URL = "/engine/stockfish-19-single.js";
 const DEPTH = 20, MOVETIME_MS = 6000;
 let worker: Worker | null = null;
 let ready: Promise<Worker> | null = null;
