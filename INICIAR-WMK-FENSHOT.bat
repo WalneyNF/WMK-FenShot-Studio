@@ -25,6 +25,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
+if not exist "node_modules\.wmk-fenshot-portable-install" goto install_deps
 if not exist "node_modules\.bin\vite.cmd" goto install_deps
 if not exist "node_modules\onnxruntime-web\package.json" goto install_deps
 if not exist "node_modules\pdfjs-dist\package.json" goto install_deps
@@ -48,6 +49,11 @@ if errorlevel 1 goto install_error
 if not exist "node_modules\.bin\vite.cmd" goto install_verify_error
 if not exist "node_modules\onnxruntime-web\package.json" goto install_verify_error
 if not exist "node_modules\pdfjs-dist\package.json" goto install_verify_error
+if not exist "node_modules\react\package.json" goto install_verify_error
+if not exist "node_modules\@kibitzo\lightsquare\package.json" goto install_verify_error
+if not exist "node_modules\@vitejs\plugin-react\package.json" goto install_verify_error
+if not exist "node_modules\typescript\package.json" goto install_verify_error
+type nul > "node_modules\.wmk-fenshot-portable-install"
 :start_app
 cd /d "%~dp0apps\web"
 if errorlevel 1 (
