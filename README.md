@@ -57,12 +57,12 @@ git clone --branch wmk/studio-m1-engine --single-branch https://github.com/Walne
 Set-Location D:\Ferramentas\WMK-FenShot-Studio
 
 npm ci
-npm run dev --workspace web
+npm run dev --workspace @wmk/fenshot-web
 ```
 
 O terminal exibirá o endereço local para abrir no navegador (normalmente http://localhost:5173).
 
-Depois da instalação, use `INICIAR-WMK-FENSHOT.bat` para iniciar o servidor de desenvolvimento.
+Depois de baixar o projeto, execute `INICIAR-WMK-FENSHOT.bat`. O inicializador instala as dependências automaticamente quando necessário e inicia o servidor.
 
 ### Stockfish 19 Full para navegador
 
