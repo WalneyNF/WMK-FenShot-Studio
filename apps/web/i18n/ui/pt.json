@@ -81,7 +81,7 @@
   "readToMove": "{side} jogam",
   "readCheckmate": "Xeque-mate",
   "readDraw": "Empate",
-  "readEngine": "Engine",
+  "readEngine": "Motor de análise",
   "readByHand": "Montar à mão",
   "readResize": "Redimensionar o tabuleiro",
   "readDiagrams": "{n} diagramas neste livro",
