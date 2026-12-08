@@ -44,23 +44,9 @@ Para detalhes sobre arquitetura, treinamento, métricas e limitações do reconh
 
 Consulte o guia completo: [Instalação em D:\Ferramentas](docs/INSTALACAO-WINDOWS.md).
 
-Resumo dos comandos para PowerShell:
+A instalação recomendada é executar `INICIAR-WMK-FENSHOT.bat`. O inicializador instala as dependências na raiz **sem ativar npm Workspaces**, evitando a criação de links simbólicos e permitindo executar o projeto em unidades exFAT, como discos externos formatados nesse sistema.
 
-```powershell
-# Ajuste para instalações em que o Node.js está em D:\ONE\nodejs
-$env:Path = "D:\ONE\nodejs;$env:Path"
-
-New-Item -ItemType Directory -Force D:\Ferramentas | Out-Null
-Set-Location D:\Ferramentas
-
-git clone --branch wmk/studio-m1-engine --single-branch https://github.com/WalneyNF/WMK-FenShot-Studio.git WMK-FenShot-Studio
-Set-Location D:\Ferramentas\WMK-FenShot-Studio
-
-npm ci
-npm run dev --workspace @wmk/fenshot-web
-```
-
-O terminal exibirá o endereço local para abrir no navegador (normalmente http://localhost:5173).
+O projeto mantém os Workspaces para desenvolvimento e CI em sistemas de arquivos compatíveis. Para executar o estúdio, o código dos pacotes `fenshot` e `chess-book-reader` é resolvido diretamente do repositório pelo Vite.
 
 Depois de baixar o projeto, execute `INICIAR-WMK-FENSHOT.bat`. O inicializador instala as dependências automaticamente quando necessário e inicia o servidor.
 
