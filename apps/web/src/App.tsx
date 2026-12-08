@@ -196,7 +196,7 @@ export default function App({ lang }: { lang: string }) {
   /** The rights the position allows (king and rook at home), less those the user switched off. */
   const possible = result ? inferCastling(result.placement).replace("-", "") : "";
   const castling = [...possible].filter((c) => !result?.noCastling.includes(c)).join("") || "-";
-  const fen = result ? `${result.placement} ${result.turn} ${castling} ${result.enPassant} ${result.halfmove} ${result.fullmove}` : null;
+  const fen = result ? `${result.placement} ${result.turn} ${castling} ${result.enPassant || "-"} ${result.halfmove} ${result.fullmove}` : null;
   const legality = useMemo(() => {
     if (!fen) return null;
     try {
@@ -469,7 +469,7 @@ export default function App({ lang }: { lang: string }) {
                 <div className="control-group fen-metadata">
                   <span className="control-label">Metadados FEN</span>
                   <div className="fen-metadata-grid">
-                    <label><span>En passant</span><input aria-label="Casa en passant" value={result.enPassant} maxLength={2} placeholder="-" onChange={(e) => { const value = e.target.value.trim().toLowerCase() || "-"; if (value === "-" || /^[a-h][36]$/.test(value)) setPhase({ ...result, enPassant: value }); }} /></label>
+                    <label><span>En passant</span><input aria-label="Casa en passant" value={result.enPassant} maxLength={2} placeholder="-" onChange={(e) => { const value = e.target.value.trim().toLowerCase(); if (value === "" || value === "-" || /^[a-h][36]$/.test(value)) setPhase({ ...result, enPassant: value }); }} /></label>
                     <label><span>Meio-lances</span><input aria-label="Contador de meio-lances" type="number" min={0} max={9999} value={result.halfmove} onChange={(e) => { const value = Number(e.target.value); if (Number.isInteger(value) && value >= 0 && value <= 9999) setPhase({ ...result, halfmove: value }); }} /></label>
                     <label><span>Número do lance</span><input aria-label="Número do lance" type="number" min={1} max={9999} value={result.fullmove} onChange={(e) => { const value = Number(e.target.value); if (Number.isInteger(value) && value >= 1 && value <= 9999) setPhase({ ...result, fullmove: value }); }} /></label>
                   </div>
