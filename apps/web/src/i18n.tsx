@@ -11,8 +11,13 @@ export { locales };
  *  exist. English otherwise. */
 export function currentLang(): string {
   const w = window as unknown as { __FENSHOT_LANG__?: string };
-  const fromDev = import.meta.env.DEV ? new URLSearchParams(location.search).get("lang") : null;
-  const code = w.__FENSHOT_LANG__ ?? fromDev ?? "en";
+  const devPathCode = location.pathname.split("/").filter(Boolean)[0];
+  const fromDev = import.meta.env.DEV
+    ? new URLSearchParams(location.search).get("lang") ?? devPathCode
+    : null;
+  // No servidor local, o idioma padrão do WMK é português brasileiro.
+  // /pt/ e ?lang=pt também funcionam sem precisar gerar o build multilíngue.
+  const code = w.__FENSHOT_LANG__ ?? fromDev ?? (import.meta.env.DEV ? "pt" : "en");
   return locales.some((l) => l.code === code) ? code : "en";
 }
 
