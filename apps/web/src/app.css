@@ -1130,3 +1130,34 @@ body:has(.ls-layer > .ls-piece.ls-dragging) .spare {
     white-space: nowrap;
   }
 }
+
+
+/* WMK FenShot Studio — local Stockfish analysis panel */
+.wmk-engine {
+  margin: 18px 0;
+  padding: 18px;
+  border: 1px solid rgba(139, 92, 246, .45);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(91, 33, 182, .16), rgba(15, 23, 42, .72));
+}
+.wmk-engine-head, .wmk-engine-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.wmk-engine-head > div { display: grid; gap: 5px; }
+.wmk-engine-head strong { color: #e9ddff; letter-spacing: .02em; }
+.wmk-engine-head small, .wmk-engine-note, .wmk-engine-score small, .wmk-engine-pv small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.wmk-engine-result { justify-content: flex-start; margin-top: 16px; flex-wrap: wrap; }
+.wmk-engine-score { display: grid; gap: 3px; min-width: 110px; }
+.wmk-engine-score span { color: #c4b5fd; font-size: 28px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.wmk-engine-pv { display: grid; gap: 6px; min-width: 0; }
+.wmk-engine-pv code { overflow-wrap: anywhere; color: var(--text); }
+.wmk-engine-note { margin: 14px 0 0; }
+@media (max-width: 640px) {
+  .wmk-engine-head { align-items: flex-start; flex-direction: column; }
+}
