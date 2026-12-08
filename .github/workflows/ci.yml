@@ -18,11 +18,26 @@ jobs:
       - run: npm run build -w @scoriiu/fenshot
       - run: npm test -w @scoriiu/fenshot
       - run: npm run build -w @kibitzo/chess-book-reader
-      - run: npm run build -w web
+      - run: npm run build -w @wmk/fenshot-web
       - run: npm run build -w extension
       - run: npm test -w extension
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e -w extension
-      # The result screen on the English page and on language pages (it loads
-      # the board's piece set, which the start screen never does).
-      - run: npm run smoke -w web
+      - run: npm run smoke -w @wmk/fenshot-web
+
+  windows-install:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install all workspaces on Windows
+        run: npm ci
+      - name: Verify the web workspace is linked
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "node_modules/@wmk/fenshot-web/package.json")) {
+            throw "The WMK web workspace was not linked correctly."
+          }
