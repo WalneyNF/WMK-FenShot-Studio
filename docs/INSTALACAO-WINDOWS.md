@@ -14,14 +14,14 @@
 2. Confirme que o Node.js 22 ou superior está instalado.
 3. Execute `INICIAR-WMK-FENSHOT.bat`.
 
-O inicializador instala automaticamente as dependências quando necessário, prepara os arquivos auxiliares e inicia o servidor web. Não é necessário executar manualmente `npm ci` nem conhecer os workspaces do npm.
+O inicializador instala automaticamente as dependências quando necessário, usando `--workspaces=false`. Isso evita links simbólicos do npm e permite instalar em unidades exFAT. O projeto mantém os Workspaces para desenvolvimento/CI, mas o modo de execução do estúdio não depende deles.
 
 Se preferir instalar manualmente, abra o PowerShell na pasta do projeto e execute:
 
 ```powershell
-npm ci
+npm install --workspaces=false
 Set-Location .\apps\web
-npm run dev
+npm run dev --workspaces=false
 ```
 
 Abra o endereço local mostrado no terminal (normalmente `http://localhost:5173`).
@@ -39,7 +39,7 @@ INICIAR-WMK-FENSHOT.bat
 No PowerShell, a partir da pasta raiz do repositório:
 
 ```powershell
-npm run build --workspace @wmk/fenshot-web
+npm --prefix apps/web run build --workspaces=false
 ```
 
 Os arquivos compilados ficam em `apps\web\dist`.
