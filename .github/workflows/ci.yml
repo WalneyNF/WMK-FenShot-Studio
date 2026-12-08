@@ -53,3 +53,17 @@ jobs:
         run: npm install --workspaces=false --no-audit --no-fund
       - name: Build the web studio in portable mode
         run: npm --prefix apps/web run build --workspaces=false
+      - name: Verify no workspace links were created
+        shell: pwsh
+        run: |
+          $workspacePaths = @(
+            "node_modules/web",
+            "node_modules/@wmk/fenshot-web",
+            "node_modules/@scoriiu/fenshot",
+            "node_modules/@kibitzo/chess-book-reader"
+          )
+          foreach ($path in $workspacePaths) {
+            if (Test-Path $path) {
+              throw "Portable installation unexpectedly created a workspace path: $path"
+            }
+          }
