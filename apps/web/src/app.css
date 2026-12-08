@@ -1161,3 +1161,13 @@ body:has(.ls-layer > .ls-piece.ls-dragging) .spare {
 @media (max-width: 640px) {
   .wmk-engine-head { align-items: flex-start; flex-direction: column; }
 }
+
+
+.fen-metadata { min-width: min(100%, 420px); }
+.fen-metadata-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.fen-metadata-grid label { display: grid; gap: 6px; color: var(--muted); font-size: 12px; }
+.fen-metadata-grid input { width: 100%; min-width: 0; border: 1px solid var(--border); border-radius: 7px; background: #0c1117; color: var(--text); padding: 8px 9px; font: inherit; font-size: 14px; }
+.fen-metadata-grid input:focus { outline: 2px solid rgba(139, 92, 246, .55); outline-offset: 1px; }
+.fen-metadata-help { max-width: 560px; margin: 8px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.wmk-uci-line { display: block; margin-top: 5px; opacity: .72; overflow-wrap: anywhere; }
+@media (max-width: 620px) { .fen-metadata-grid { grid-template-columns: 1fr; } }
