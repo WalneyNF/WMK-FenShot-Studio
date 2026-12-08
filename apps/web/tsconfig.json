@@ -3,13 +3,29 @@
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable"
+    ],
     "jsx": "react-jsx",
     "strict": true,
     "skipLibCheck": true,
     "noEmit": true,
     "isolatedModules": true,
-    "paths": { "@kibitzo/chess-book-reader": ["../../packages/reader/src/index.ts"], "@kibitzo/chess-book-reader/worker": ["../../packages/reader/src/worker.ts"] }
+    "paths": {
+      "@kibitzo/chess-book-reader": [
+        "../../packages/reader/src/index.ts"
+      ],
+      "@kibitzo/chess-book-reader/worker": [
+        "../../packages/reader/src/worker.ts"
+      ],
+      "@scoriiu/fenshot": [
+        "../../packages/fenshot/src/index.ts"
+      ]
+    }
   },
-  "include": ["src"]
+  "include": [
+    "src"
+  ]
 }
