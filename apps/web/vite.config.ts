@@ -10,6 +10,7 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: [
+      { find: "@scoriiu/fenshot", replacement: page("../../packages/fenshot/src/index.ts") },
       { find: "@kibitzo/chess-book-reader/reader.css", replacement: page("../../packages/reader/src/reader.css") },
       { find: "@kibitzo/chess-book-reader/worker", replacement: page("../../packages/reader/src/worker.ts") },
       { find: "@kibitzo/chess-book-reader", replacement: page("../../packages/reader/src/index.ts") },
