@@ -4,9 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "predev": "node scripts/sync-ort.mjs && node scripts/sync-pdfjs.mjs",
+    "predev": "node scripts/download-engine.mjs && node scripts/sync-ort.mjs && node scripts/sync-pdfjs.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/sync-ort.mjs && node scripts/sync-pdfjs.mjs",
+    "prebuild": "node scripts/download-engine.mjs && node scripts/sync-ort.mjs && node scripts/sync-pdfjs.mjs",
     "build": "tsc -p tsconfig.json --noEmit && vite build && node scripts/i18n-build.mjs",
     "preview": "vite preview",
     "i18n:extract": "node scripts/i18n-extract.mjs",
