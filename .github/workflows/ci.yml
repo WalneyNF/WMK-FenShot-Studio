@@ -41,3 +41,15 @@ jobs:
           if (-not (Test-Path "node_modules/@wmk/fenshot-web/package.json")) {
             throw "The WMK web workspace was not linked correctly."
           }
+
+  windows-portable-install:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install without npm Workspaces
+        run: npm install --workspaces=false --no-audit --no-fund
+      - name: Build the web studio in portable mode
+        run: npm --prefix apps/web run build --workspaces=false
