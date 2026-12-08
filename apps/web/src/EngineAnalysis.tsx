@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Chess } from "chess.js";
 import { scoreText, watch, type Thought } from "./read/engine";
+import { useT } from "./i18n";
 
 function sanLine(fen: string, moves: string[]): string {
   try {
@@ -12,11 +13,12 @@ function sanLine(fen: string, moves: string[]): string {
       if (!move) break;
       san.push(move.san);
     }
-    return san.join(" ") || "Aguardando lances...";
+    return san.join(" ") || "{t("engineWaiting")}";
   } catch { return moves.join(" "); }
 }
 
 export function EngineAnalysis({ fen, disabled }: { fen: string; disabled: boolean }) {
+  const t = useT();
   const [enabled, setEnabled] = useState(false);
   const [thought, setThought] = useState<Thought | null>(null);
   useEffect(() => {
@@ -27,18 +29,18 @@ export function EngineAnalysis({ fen, disabled }: { fen: string; disabled: boole
     return () => { alive = false; stop(); };
   }, [fen, enabled, disabled]);
   return (
-    <section className="wmk-engine" aria-label="Análise Stockfish">
+    <section className="wmk-engine" aria-label={t("engineTitle")}>
       <div className="wmk-engine-head">
-        <div><strong>WMK Engine Analysis</strong><small>Stockfish 19 · WASM Full · execução local no navegador</small></div>
-        <button type="button" className="btn btn-primary" disabled={disabled} onClick={() => setEnabled((v) => !v)}>{enabled ? "Parar análise" : "Analisar posição"}</button>
+        <div><strong>{t("engineTitle")}</strong><small>{t("engineSubtitle")}</small></div>
+        <button type="button" className="btn btn-primary" disabled={disabled} onClick={() => setEnabled((v) => !v)}>{enabled ? t("engineStop") : t("engineAnalyze")}</button>
       </div>
-      {disabled ? <p className="wmk-engine-note">Corrija a posição antes de analisar: o FEN atual não é válido.</p> :
+      {disabled ? <p className="wmk-engine-note">{t("engineInvalid")}</p> :
         enabled ? thought ? (
           <div className="wmk-engine-result">
-            <div className="wmk-engine-score"><span>{scoreText(thought)}</span><small>avaliação · profundidade {thought.depth}</small></div>
-            <div className="wmk-engine-pv"><small>VARIANTE PRINCIPAL (SAN)</small><code>{sanLine(fen, thought.line)}</code><small className="wmk-uci-line">UCI: {thought.line.join(" ")}</small></div>
+            <div className="wmk-engine-score"><span>{scoreText(thought)}</span><small>{t("engineEvaluation")} · {t("engineDepth")} {thought.depth}</small></div>
+            <div className="wmk-engine-pv"><small>{t("engineMainLine")}</small><code>{sanLine(fen, thought.line)}</code><small className="wmk-uci-line">UCI: {thought.line.join(" ")}</small></div>
           </div>
-        ) : <p className="wmk-engine-note">Inicializando Stockfish 19 Full e analisando...</p> :
+        ) : <p className="wmk-engine-note">{t("engineInitializing")}</p> :
         <p className="wmk-engine-note">A engine só é carregada quando você solicita a análise. O primeiro carregamento baixa aproximadamente 95 MiB.</p>}
     </section>
   );
