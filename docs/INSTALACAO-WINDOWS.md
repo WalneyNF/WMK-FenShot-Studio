@@ -4,7 +4,7 @@
 
 - Windows 10 ou 11 de 64 bits.
 - Git para Windows.
-- Node.js 22 LTS ou superior (Node 26 também atende).
+- Node.js 22 LTS ou superior (Node 26 também atende). Se estiver instalado em `D:\ONE\nodejs`, use o ajuste de PATH abaixo.
 - Espaço livre recomendado: pelo menos 2 GB para dependências, modelos e builds; reserve espaço adicional para caches.
 - Internet na primeira instalação e no primeiro download da Stockfish 19 Full (~95 MiB).
 
@@ -13,6 +13,10 @@
 Abra o PowerShell e execute:
 
 ```powershell
+$env:Path = "D:\ONE\nodejs;$env:Path"
+node -v
+npm -v
+git --version
 New-Item -ItemType Directory -Force D:\Ferramentas | Out-Null
 Set-Location D:\Ferramentas
 git clone --branch wmk/studio-m1-engine --single-branch https://github.com/WalneyNF/WMK-FenShot-Studio.git WMK-FenShot-Studio
