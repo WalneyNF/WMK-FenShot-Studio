@@ -41,7 +41,7 @@ export function EngineAnalysis({ fen, disabled }: { fen: string; disabled: boole
             <div className="wmk-engine-pv"><small>{t("engineMainLine")}</small><code>{sanLine(fen, thought.line, t("engineWaiting"))}</code><small className="wmk-uci-line">UCI: {thought.line.join(" ")}</small></div>
           </div>
         ) : <p className="wmk-engine-note">{t("engineInitializing")}</p> :
-        <p className="wmk-engine-note">A engine só é carregada quando você solicita a análise. O primeiro carregamento baixa aproximadamente 95 MiB.</p>}
+        <p className="wmk-engine-note">O motor só é carregado quando você solicita a análise. O primeiro carregamento baixa aproximadamente 95 MiB.</p>}
     </section>
   );
 }
