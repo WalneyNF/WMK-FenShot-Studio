@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Piano Virtual - Player JSON</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎹 Piano Virtual</h1>
+        
+        <!-- GERADOR DE MÚSICAS -->
+        <div class="generator-section">
+            <h2>📝 Gerador de JSON</h2>
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="simple">Modo Simples</button>
+                <button class="tab-btn" data-tab="advanced">Modo Avançado</button>
+            </div>
+
+            <!-- MODO SIMPLES -->
+            <div class="tab-content active" id="simple">
+                <p class="help-text">
+                    Cole as notas separadas por espaço. Exemplo:<br>
+                    <code>C4 C4 D4 C4 F4 E4</code>
+                </p>
+                <input type="text" id="songTitle" placeholder="Nome da música" value="Minha Música">
+                <input type="number" id="defaultDuration" placeholder="Duração padrão" value="0.5" step="0.1">
+                <textarea id="simpleInput" placeholder="Cole as notas aqui: C4 D4 E4 F4 G4 A4 B4 C5"></textarea>
+                <button onclick="convertSimple()">🎵 Converter</button>
+            </div>
+
+            <!-- MODO AVANÇADO -->
+            <div class="tab-content" id="advanced">
+                <p class="help-text">
+                    Use o formato: <code>nota:duração</code><br>
+                    Exemplo: <code>C4:0.5 D4:0.5 E4:1.0</code><br>
+                    Acorde: <code>[C4,E4,G4]:1.0</code>
+                </p>
+                <input type="text" id="songTitleAdv" placeholder="Nome da música" value="Minha Música">
+                <textarea id="advancedInput" placeholder="Cole as notas aqui: C4:0.5 D4:0.5 E4:1.0"></textarea>
+                <button onclick="convertAdvanced()">🎵 Converter</button>
+            </div>
+
+            <!-- RESULTADO -->
+            <div class="result-section">
+                <h3>Resultado JSON:</h3>
+                <textarea id="jsonOutput" readonly></textarea>
+                <div class="result-buttons">
+                    <button onclick="copyJSON()">📋 Copiar JSON</button>
+                    <button onclick="downloadJSON()">💾 Baixar JSON</button>
+                    <button onclick="loadGeneratedJSON()">▶ Tocar Agora</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- BIBLIOTECA DE MÚSICAS -->
+        <div class="music-library">
+            <h2>📚 Biblioteca de Músicas</h2>
+            <select id="musicSelect" onchange="loadPredefinedMusic()">
+                <option value="">Selecione uma música...</option>
+                <option value="parabens">Parabéns pra Você</option>
+                <option value="estrelinha">Brilha Brilha Estrelinha</option>
+                <option value="jingle">Jingle Bells</option>
+                <option value="asa_branca">Asa Branca</option>
+                <option value="mario">Super Mario Bros</option>
+            </select>
+        </div>
+
+        <hr>
+
+        <!-- CONTROLES DE REPRODUÇÃO -->
+        <div class="controls">
+            <button id="playBtn">▶ Tocar</button>
+            <button id="pauseBtn">⏸ Pausar</button>
+            <button id="stopBtn">⏹ Parar</button>
+            <input type="file" id="jsonFile" accept=".json">
+        </div>
+
+        <!-- PIANO -->
+        <div class="piano">
+            <div class="key white" data-note="C4">C</div>
+            <div class="key black" data-note="C#4">C#</div>
+            <div class="key white" data-note="D4">D</div>
+            <div class="key black" data-note="D#4">D#</div>
+            <div class="key white" data-note="E4">E</div>
+            <div class="key white" data-note="F4">F</div>
+            <div class="key black" data-note="F#4">F#</div>
+            <div class="key white" data-note="G4">G</div>
+            <div class="key black" data-note="G#4">G#</div>
+            <div class="key white" data-note="A4">A</div>
+            <div class="key black" data-note="A#4">A#</div>
+            <div class="key white" data-note="B4">B</div>
+            <div class="key white" data-note="C5">C</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

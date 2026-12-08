@@ -1,0 +1,254 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    background: #667eea;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+button:hover {
+    background: #764ba2;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+input[type="file"] {
+    padding: 10px;
+    border: 2px solid #667eea;
+    border-radius: 5px;
+}
+
+.piano {
+    display: flex;
+    position: relative;
+    height: 200px;
+    justify-content: center;
+}
+
+.key {
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 10px;
+    font-weight: bold;
+    transition: all 0.1s;
+}
+
+.white {
+    width: 60px;
+    height: 200px;
+    background: white;
+    border: 2px solid #333;
+    border-radius: 0 0 5px 5px;
+    color: #333;
+    z-index: 1;
+}
+
+.white:hover {
+    background: #f0f0f0;
+}
+
+.white.active {
+    background: #ffd700;
+    transform: translateY(2px);
+}
+
+.black {
+    width: 40px;
+    height: 120px;
+    background: #333;
+    border: 2px solid #000;
+    border-radius: 0 0 3px 3px;
+    color: white;
+    font-size: 10px;
+    position: absolute;
+    z-index: 2;
+    margin-left: -20px;
+}
+
+.black:hover {
+    background: #555;
+}
+
+.black.active {
+    background: #ffa500;
+    transform: translateY(2px);
+}
+
+.key:nth-child(2) { left: 60px; }
+.key:nth-child(4) { left: 120px; }
+.key:nth-child(7) { left: 240px; }
+.key:nth-child(9) { left: 300px; }
+.key:nth-child(11) { left: 360px; }
+
+/* ... seu CSS anterior ... */
+
+/* GERADOR */
+.generator-section {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.generator-section h2 {
+    color: #667eea;
+    margin-bottom: 15px;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.tab-btn {
+    flex: 1;
+    background: #e0e0e0;
+    color: #333;
+}
+
+.tab-btn.active {
+    background: #667eea;
+    color: white;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.help-text {
+    background: white;
+    padding: 10px;
+    border-left: 4px solid #667eea;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.help-text code {
+    background: #e0e0e0;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: monospace;
+}
+
+#simpleInput, #advancedInput, #jsonOutput {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #667eea;
+    border-radius: 5px;
+    font-family: monospace;
+    font-size: 14px;
+    margin: 10px 0;
+}
+
+#simpleInput, #advancedInput {
+    min-height: 100px;
+}
+
+#jsonOutput {
+    min-height: 200px;
+    background: #f0f0f0;
+}
+
+#songTitle, #songTitleAdv, #defaultDuration {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 2px solid #667eea;
+    border-radius: 5px;
+}
+
+#defaultDuration {
+    width: 200px;
+}
+
+.result-section {
+    margin-top: 20px;
+}
+
+.result-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.result-buttons button {
+    flex: 1;
+}
+
+.music-library {
+    background: #fff3cd;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.music-library h2 {
+    color: #856404;
+    margin-bottom: 10px;
+}
+
+#musicSelect {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #856404;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+hr {
+    margin: 30px 0;
+    border: none;
+    border-top: 2px solid #e0e0e0;
+}
+

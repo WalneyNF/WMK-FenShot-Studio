@@ -1,0 +1,10 @@
+{
+    "title": "Teste de Acordes",
+    "bpm": 120,
+    "notes": [
+        {"note": ["C4", "E4", "G4"], "duration": 1.0},
+        {"note": ["F4", "A4", "C5"], "duration": 1.0},
+        {"note": ["G4", "B4", "D4"], "duration": 1.0},
+        {"note": ["C4", "E4", "G4"], "duration": 2.0}
+    ]
+}
