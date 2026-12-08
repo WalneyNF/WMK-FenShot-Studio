@@ -122,5 +122,15 @@
   "readSearchPlaceholder": "Pesquisar no livro",
   "readSearchPrev": "Anterior",
   "readSearchReading": "A ler o texto: {done} de {pages} páginas",
-  "readSearchScan": "Este livro é uma digitalização: não tem texto para pesquisar"
+  "readSearchScan": "Este livro é uma digitalização: não tem texto para pesquisar",
+  "engineTitle": "Análise da engine WMK",
+  "engineSubtitle": "Stockfish 19 · WASM Full · execução local no navegador",
+  "engineAnalyze": "Analisar posição",
+  "engineStop": "Parar análise",
+  "engineInvalid": "Corrija a posição antes de analisar: o FEN atual não é válido.",
+  "engineInitializing": "Inicializando o Stockfish 19 Full e analisando...",
+  "engineEvaluation": "avaliação",
+  "engineDepth": "profundidade",
+  "engineMainLine": "VARIANTE PRINCIPAL (SAN)",
+  "engineWaiting": "Aguardando lances..."
 }
