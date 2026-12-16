@@ -1,107 +1,120 @@
-# fenshot
+# WMK FenShot Studio
 
-**Screenshot in. FEN out.**
+**Captura de tabuleiros de xadrez para FEN — reconhecimento local, edição e análise.**
 
-A free, offline, open-source alternative to chessvision.ai: chess screenshot to FEN in your browser, plus a browser extension that reads any board on screen, and whole games from move lists, in one click.
+Este repositório é um fork independente do projeto [fenshot](https://github.com/scoriiu/fenshot), originalmente desenvolvido por **Kibitzo / SORTINO LABS S.R.L.**. O fork WMK preserva os créditos e avisos de licença do projeto original e acrescenta melhorias, ferramentas e integrações próprias.
 
-[![CI](https://github.com/scoriiu/fenshot/actions/workflows/ci.yml/badge.svg)](https://github.com/scoriiu/fenshot/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/%40scoriiu%2Ffenshot)](https://www.npmjs.com/package/@scoriiu/fenshot)
-[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+- **Projeto original:** [scoriiu/fenshot](https://github.com/scoriiu/fenshot)
+- **Fork WMK:** [WalneyNF/WMK-FenShot-Studio](https://github.com/WalneyNF/WMK-FenShot-Studio)
+- **Licença do código-base:** MIT — consulte [LICENSE](LICENSE).
 
-Paste any chessboard screenshot, a chess.com game, a Lichess puzzle, a diagram from a chess book, a position from a reddit thread, and get the position as a FEN, entirely in your browser. No account, no upload, nothing leaves the page.
+> O reconhecimento das peças é executado localmente no navegador. As imagens não precisam ser enviadas a um servidor para serem processadas.
 
-The recognition itself runs 100% client-side. The fenshot.com website uses self-hosted, cookieless [OpenPanel](https://openpanel.dev) for anonymous page-view counts (no personal data, no third parties, and never your images or positions). The browser extension contains no analytics at all.
+## Visão geral
 
-**[Try it live →](https://fenshot.com/)**
+O FenShot reconhece posições de xadrez a partir de imagens e converte o tabuleiro para a notação **FEN**. É possível usar capturas de tela de partidas, diagramas de livros, puzzles e outras imagens que contenham um tabuleiro.
 
-**Browser extension** (reads the board on any page in one click, and whole games from move lists on pages like chessgames.com): [Chrome](https://chromewebstore.google.com/detail/fenshot-chess-board-to-fe/fpkdijjlnafehkdkjmkppcekocjdomkc) · [Firefox](https://addons.mozilla.org/en-US/firefox/addon/fenshot/) · [Edge](https://microsoftedge.microsoft.com/addons/detail/fenshot-chess-board-to-f/cjcpedpebpfcedbcfejppadobfohbaif), source in [`apps/extension`](apps/extension)
+O projeto original também oferece uma extensão de navegador para reconhecer tabuleiros exibidos em páginas web e importar partidas a partir de listas de lances.
 
-## How it works
+## Recursos do projeto
 
-| Your screenshot | | What fenshot reads |
-|:---:|:---:|:---:|
-| <img src="packages/fenshot/tests/fixtures/lichess-italian-black.png" width="360" alt="Lichess screenshot from Black's point of view" /> | **→** | `r1bqk1nr/pppp1ppp/2n5/`<br/>`2b1p3/2B1P3/5N2/`<br/>`PPPP1PPP/RNBQK2R` |
+### Reconhecimento de tabuleiros
 
-The screenshot above is from **Black's point of view**; fenshot detects that from pawn-advance direction and flips the read automatically. One click later the position is open on [Lichess analysis](https://lichess.org/analysis) or the board editor.
+- Localização automática da região do tabuleiro na imagem.
+- Classificação das 64 casas por uma rede neural compacta.
+- Execução do modelo ONNX no navegador com ONNX Runtime Web.
+- Identificação da orientação do tabuleiro, inclusive quando aparece pelo lado das pretas.
+- Indicadores de confiança para ajudar a localizar casas que precisam de correção.
+- Composição e edição da posição em notação FEN.
 
-Under the hood:
+### Ferramentas WMK
 
-1. **Board detection** finds the board in the image via gradient peak analysis. It started from `chessboard_finder.py` in [tensorflow_chessbot](https://github.com/Elucidation/tensorflow_chessbot) (MIT) and extends it with square-board reconstruction from a single clean axis, sub-grid extent arbitration, an empty-board rescan, signed checkerboard correlation, and one-tile parity repair, which is what lets it read page-wide screenshots, book diagrams, and low-contrast themes the original could not.
-2. **Tile classification** reads the 64 squares with a compact CNN (~330k params, 1.3 MB ONNX) running on onnxruntime-web, WASM in the browser.
-3. **Alignment arbitration** classifies both the detected corners and a checkerboard grid-snap candidate; the read with higher mean confidence wins. This is what makes book diagrams work.
-4. **Orientation resolution** detects Black-point-of-view screenshots from pawn-advance direction and flips the read.
-5. **Honesty contract**: every result carries per-tile confidence. Unreliable reads say so instead of returning a silently wrong FEN.
+O fork está sendo ampliado com ferramentas para captura, acompanhamento e estudo de partidas:
 
-### Why the classifier is different
+- **Monitor de partidas:** captura posições sucessivas exibidas no navegador e reconstrói o tabuleiro em um painel próprio.
+- **Destaque do último lance:** marcação rosa da origem e do destino, com seta indicativa.
+- **Análise com Stockfish 19:** sugestão de melhor lance e linhas alternativas, executadas localmente no navegador.
+- **Camadas de análise:** visualização por cores para diferenciar melhor lance, alternativas e resposta prevista na principal variante.
+- **Estudo da posição:** utilização da FEN reconhecida para analisar e comparar decisões.
 
-The classic open-source model (tensorflow_chessbot) was trained on a narrow theme set: it confuses queens and kings on chess.com themes and cannot read book diagrams. fenshot's classifier was trained **from scratch on a fully synthetic corpus**: known positions rendered across ~72 piece sets and ~55 board themes, plus procedural flat boards and hatched book-diagram styles, with real-world degradations baked in (JPEG artifacts, blur, dimming overlays, resize round-trips, corner jitter). Every tile's label is true by construction, and training tiles flow through the exact same extraction code that runs in production, zero train/serve skew.
+A disponibilidade desses recursos depende da versão/branch do projeto que estiver sendo utilizada. Consulte o código e as instruções dessa versão antes de distribuir ou instalar.
 
-On the real-screenshot eval set, the legacy model misread up to 34 tiles per board. fenshot ships at **zero wrong tiles on every positive case**, with negatives (no board in the image) still correctly rejected.
+**Importante:** uma imagem isolada não informa todos os campos de uma FEN. O lado a jogar, os direitos de roque, a possibilidade de en passant e os contadores podem depender do histórico da partida. Confira esses dados antes de confiar na análise da engine.
 
-The model is reproducible, not just downloadable: the full training pipeline (asset fetcher, corpus generator, training script, and the real-pipeline eval gate) lives in [`tools/tile-classifier`](tools/tile-classifier).
+## Como funciona o reconhecimento
 
-## Use it as a library
+O pipeline combina detecção do tabuleiro, classificação das casas por uma rede neural e resolução da orientação:
 
-The recognition engine is published as [`@scoriiu/fenshot` on npm](https://www.npmjs.com/package/@scoriiu/fenshot):
+1. **Detecção do tabuleiro:** localiza a região do tabuleiro na imagem.
+2. **Classificação das casas:** classifica cada uma das 64 casas com um modelo ONNX executado no navegador.
+3. **Verificação de alinhamento:** compara alternativas de alinhamento e utiliza a leitura com melhor confiança.
+4. **Orientação:** identifica quando o tabuleiro está apresentado do ponto de vista das pretas e ajusta a leitura.
+5. **Confiança:** fornece informações por casa para ajudar a identificar leituras que precisam de revisão.
 
-```bash
-npm install @scoriiu/fenshot onnxruntime-web
-```
+O reconhecimento visual pode cometer erros, especialmente em imagens pequenas, desfocadas, parcialmente encobertas ou com temas de baixo contraste. Sempre confira a posição reconstruída.
 
-```ts
-import { createRecognizer, resolveOrientation, placementToFen } from "@scoriiu/fenshot";
+## Instalação e execução
 
-const recognizer = createRecognizer({
-  modelUrl: "/models/chess-tiles-v2.onnx",   // shipped in the package under model/
-  wasmPaths: "/ort/",                        // onnxruntime-web wasm assets
-});
-
-const result = await recognizer.recognize(file); // File | Blob | HTMLImageElement | ImageBitmap
-if (result?.reliable) {
-  const { placement } = resolveOrientation(result.placement);
-  console.log(placementToFen(placement, "w"));
-}
-```
-
-Full API docs, asset-serving notes, and bundler specifics: [packages/fenshot/README.md](packages/fenshot/README.md).
-
-## Repo layout
-
-| Path | What |
-|------|------|
-| `packages/fenshot` | The npm package: detection, classification, FEN composition, golden regression tests |
-| `apps/extension` | The browser extension (Chrome + Firefox + Edge): one-click scan of the visible page, plus whole-game import from move lists |
-| `apps/web` | The demo app (Vite + React), deployed to GitHub Pages |
-
-## Development
+Este é um monorepositório JavaScript/TypeScript. Os comandos e requisitos podem variar conforme a aplicação e a branch:
 
 ```bash
 npm install
-npm test              # golden regression suite (29 tests, real screenshots)
-npm run build         # build the package
-npm run dev           # run the demo app
+npm test
+npm run build
+npm run dev
 ```
 
-The test suite includes golden fixtures produced by the python reference pipeline and real screenshots with known FENs; the detector, the tile tensors, and the end-to-end reads are all locked.
+Consulte os scripts dos arquivos `package.json` na raiz e nas aplicações para identificar os comandos disponíveis na versão utilizada. No Windows, o fork também possui inicializadores e instruções específicas em suas branches de desenvolvimento, quando presentes.
 
-### Translations (fenshot.com)
+## Estrutura do repositório
 
-The site is served in 16 languages (`apps/web/i18n/locales.json`), each under `/<code>/` with `hreflang` alternates and a language picker. The English pages stay the single source:
+| Caminho | Finalidade |
+|---|---|
+| `packages/fenshot` | Biblioteca de reconhecimento, detecção, classificação e composição de FEN |
+| `apps/extension` | Extensão de navegador |
+| `apps/web` | Aplicação web de demonstração |
+| `tools/tile-classifier` | Ferramentas de treinamento e avaliação do classificador |
 
-- **Pages** (`apps/web/index.html`, `apps/web/public/*/index.html`): `npm run i18n:extract -w web` writes every translatable segment to `i18n/source.json`, keyed by a hash of its English text. Translations live in `i18n/content/<code>.json`.
-- **App UI** (`src/App.tsx`): strings in `i18n/ui/en.json`, translations in `i18n/ui/<code>.json`.
-- `npm run i18n:check -w web` lists missing or stale translations and any that lost a tag, link or placeholder. After editing English text, extract, then translate what the check reports.
-- `npm run build -w web` generates every language and the sitemap, and fails on a missing translation (`I18N_ALLOW_MISSING=1` for a preview).
-- Mark text that must never be translated with `translate="no"`.
+Nem todos os componentes estão necessariamente disponíveis em todas as branches.
 
-## Credits
+## Análise e aprendizado de xadrez
 
-- Board detection algorithm: [Elucidation/tensorflow_chessbot](https://github.com/Elucidation/tensorflow_chessbot) (MIT).
-- Piece sets and board themes used as training input: lichess ([lila](https://github.com/lichess-org/lila), free licenses). The corpus also includes other sites' themes so the recognizer reads their screenshots too; those assets are training input only and are never redistributed, only trained weights ship.
-- The board and its editor on fenshot.com: [Lightsquare](https://github.com/kibitzo/lightsquare) (MIT), our own.
-- Piece images on fenshot.com and in the browser extension: the Kibitzo chess pieces, our own ([kibitzo.com](https://kibitzo.com/?utm_source=fenshot&utm_medium=github&utm_campaign=readme), © 2026 Danubian Research AG, CC BY 4.0: [notice](apps/extension/src/pieces-svg/NOTICE.md)).
-- Built and maintained by [kibitzo.com](https://kibitzo.com/?utm_source=fenshot&utm_medium=github&utm_campaign=readme), fenshot is the open-sourced position-import engine that runs there in production.
+A proposta do WMK FenShot Studio é evoluir de um conversor de imagens para uma ferramenta de estudo. Além de mostrar uma recomendação do Stockfish, o objetivo é ajudar o jogador a compreender o motivo dos lances, reconhecer ameaças e comparar suas decisões com alternativas.
 
-## License
+Entre as evoluções planejadas estão:
 
-[MIT](LICENSE)
+- Comparação entre o lance realizado e a melhor linha encontrada pela engine.
+- Explicações de imprecisões, erros, peças ameaçadas e oportunidades táticas.
+- Reconhecimento de aberturas e defesas, com explicações dos princípios envolvidos.
+- Exercícios de padrões táticos e mates básicos, incluindo o Mate do Pastor.
+- Caderno de estudos com anotações associadas às partidas e posições.
+
+Esses itens representam objetivos de evolução e não devem ser confundidos com funcionalidades já concluídas.
+
+## Créditos e atribuições
+
+Este fork mantém os créditos dos autores e componentes utilizados no projeto original:
+
+- **Projeto fenshot:** desenvolvido por [Kibitzo](https://kibitzo.com/) / **SORTINO LABS S.R.L.**. Este repositório é um fork independente e não é um produto oficial dos autores originais.
+- **Detecção de tabuleiro:** trabalho derivado de [Elucidation/tensorflow_chessbot](https://github.com/Elucidation/tensorflow_chessbot), licenciado sob MIT, conforme os créditos do projeto original.
+- **Temas e conjuntos de peças usados no treinamento:** incluem recursos do [Lichess](https://github.com/lichess-org/lila) e outras fontes, sujeitos às respectivas licenças.
+- **Tabuleiro/editor do projeto original:** [Lightsquare](https://github.com/kibitzo/lightsquare), conforme a atribuição original.
+- **Imagens de peças do projeto original/extensão:** Kibitzo chess pieces, © 2026 Danubian Research AG, CC BY 4.0. Consulte os avisos de licença distribuídos com os arquivos.
+
+### Manutenção do fork WMK
+
+- **Modificações, integração e manutenção:** Walney Moreira Klein.
+- **Contato:** walneyk@hotmail.com
+- **GitHub:** [WalneyNF](https://github.com/WalneyNF)
+
+Os créditos acima distinguem o trabalho original das modificações realizadas neste fork. Os avisos de copyright e as licenças dos autores e componentes originais devem ser preservados.
+
+## Licença
+
+O código-base do FenShot é distribuído sob a licença **MIT**. Este fork mantém o arquivo [LICENSE](LICENSE) original, incluindo o aviso de copyright de SORTINO LABS S.R.L.
+
+Componentes de terceiros podem possuir licenças próprias. Em especial, caso a versão utilizada inclua Stockfish, observe a licença GPLv3 aplicável aos arquivos do motor. Consulte os arquivos de avisos e as licenças de cada componente antes de redistribuir binários ou versões modificadas.
+
+---
+
+**Idioma:** português brasileiro.
