@@ -415,6 +415,15 @@ async function recognizeLatest() {
       analysisStatus.textContent = "Área localizada, mas a leitura das peças ainda não forma uma posição válida. O recorte está visível; tente outra captura.";
       return;
     }
+    // Não transformar uma classificação duvidosa em posição oficial.
+    // Mantém a última posição confiável e deixa o recorte bruto disponível
+    // para inspeção; dicas do Stockfish ficam bloqueadas nesta captura.
+    if (!result.reliable) {
+      hintButton.disabled = true;
+      analysisStatus.textContent =
+        "Tabuleiro localizado, mas as peças não foram reconhecidas com confiança. A posição anterior foi preservada para evitar mostrar um tabuleiro incorreto. O recorte está disponível abaixo.";
+      return;
+    }
     const oriented = resolveOrientation(result.placement);
     const currentPlacement = oriented.placement;
     const move = detectLastMove(previousPlacement, currentPlacement);
