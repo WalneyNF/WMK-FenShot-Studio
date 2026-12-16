@@ -15,6 +15,7 @@ import "./read.css";
 
 /** fenshot.com/read: the reader (@kibitzo/chess-book-reader) with fenshot's header, words, board and counting. */
 const lang = currentLang();
+document.documentElement.lang = lang;
 const fill = (s: string, vars?: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (m, v: string) => (vars && v in vars ? String(vars[v]) : m));
 
 void loadStrings(lang).then((strings: Strings) => {

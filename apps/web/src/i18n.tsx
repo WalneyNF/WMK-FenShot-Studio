@@ -13,12 +13,10 @@ export function currentLang(): string {
   const w = window as unknown as { __FENSHOT_LANG__?: string };
   const devPathCode = location.pathname.split("/").filter(Boolean)[0];
   const pathLocale = locales.some((l) => l.code === devPathCode) ? devPathCode : null;
-  const fromDev = import.meta.env.DEV
-    ? new URLSearchParams(location.search).get("lang") ?? pathLocale
-    : null;
-  // No servidor local, o idioma padrão do WMK é português brasileiro.
-  // /pt/ e ?lang=pt também funcionam sem precisar gerar o build multilíngue.
-  const code = w.__FENSHOT_LANG__ ?? fromDev ?? (import.meta.env.DEV ? "pt" : "en");
+  const requested = new URLSearchParams(location.search).get("lang");
+  // Prioridade: escolha explícita na URL, idioma injetado pela versão multilíngue,
+  // prefixo da rota e, por fim, português brasileiro como idioma padrão.
+  const code = requested ?? w.__FENSHOT_LANG__ ?? pathLocale ?? "pt";
   return locales.some((l) => l.code === code) ? code : "en";
 }
 
