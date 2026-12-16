@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WMK Chess Study Lab</title><link rel="stylesheet" href="./src/study.css"></head>
+<body><main class="layout">
+<header><div><strong>WMK CHESS STUDY LAB</strong><small>LABORATÓRIO DE ANÁLISE AO VIVO</small></div><span class="engine-tag">STOCKFISH 19 · WASM</span></header>
+<section class="workspace">
+<div class="board-panel">
+<div class="board-top"><span id="turn-label">Brancas jogam</span><button id="flip">Girar tabuleiro</button></div>
+<div class="turn-row"><label for="side-to-move">Quem joga nesta posição?</label><select id="side-to-move"><option value="w">Brancas</option><option value="b">Pretas</option></select></div>
+<div id="board" class="board" aria-label="Tabuleiro de análise"></div>
+<div class="board-actions"><button id="undo">Desfazer lance</button><button id="reset">Posição inicial</button></div>
+<div class="fen-row"><input id="fen" aria-label="FEN completo" spellcheck="false"><button id="load-fen">Carregar FEN</button></div>
+<p class="hint">Clique em uma peça e depois na casa de destino para testar um lance. A posição de análise é independente da partida observada.</p>
+</div>
+<aside class="analysis-panel">
+<section class="eval-card"><small>AVALIAÇÃO STOCKFISH 19</small><div id="evaluation">—</div><p id="engine-status">Engine aguardando inicialização.</p></section>
+<div class="engine-controls"><label for="depth">Profundidade</label><select id="depth"><option>10</option><option selected>12</option><option>14</option><option>16</option><option>18</option></select><button id="analyze" class="primary">Analisar posição</button><button id="stop" disabled>Parar análise</button></div>
+<section class="best"><h2>Melhor lance</h2><strong id="best-move">—</strong><p id="best-line">Aguardando análise.</p></section>
+<section class="layers"><h2>Camadas visuais</h2>
+<label><input type="checkbox" id="show-best" checked> <i class="dot green"></i> Melhor lance (verde)</label>
+<label><input type="checkbox" id="show-last" checked> <i class="dot yellow"></i> Último lance (amarelo)</label>
+<label class="muted"><input type="checkbox" disabled> <i class="dot red"></i> Ameaças e peças indefesas (próxima etapa)</label>
+<label class="muted"><input type="checkbox" disabled> <i class="dot blue"></i> Variantes alternativas (próxima etapa)</label>
+</section>
+<section class="legend"><h2>Sobre esta versão</h2><p>O reconhecimento atual fornece a disposição das peças, mas ainda não identifica automaticamente o turno, roques ou en passant. Confira e ajuste o campo FEN antes de confiar na avaliação. O detector de ameaças será implementado separadamente.</p></section>
+</aside>
+</section><footer>WMK · Análise independente — a partida original permanece intacta.</footer>
+</main><script type="module" src="./src/study.ts"></script></body></html>

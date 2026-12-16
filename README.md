@@ -56,6 +56,34 @@ A integração utiliza a build **single-thread** de Stockfish.js 19 Full em WebA
 
 A build Stockfish é distribuída sob **GNU GPL v3**. Essa licença se aplica aos arquivos do motor, não substitui a licença MIT do código-base do FenShot. Consulte [apps/web/public/engine/NOTICE.md](apps/web/public/engine/NOTICE.md) e a distribuição original em [nmrugg/stockfish.js](https://github.com/nmrugg/stockfish.js).
 
+## Analisador de partidas e estudos
+
+O **Analisador WMK** transforma capturas de partidas em posições para estudo. Ele combina reconhecimento visual do tabuleiro, FEN e Stockfish 19 executado localmente no navegador. O objetivo é ajudar jogadores iniciantes e experientes a entender não apenas qual lance a engine prefere, mas também o que aconteceu quando o jogador escolheu outro caminho.
+
+### Recursos disponíveis
+
+- Captura e reconhecimento das peças no tabuleiro.
+- Acompanhamento de posições sucessivas e inferência do turno a partir dos movimentos detectados.
+- Destaque rosa do último lance reconhecido.
+- Dica do Stockfish 19 com melhor lance e até duas alternativas (MultiPV 3).
+- Setas e casas translúcidas: verde (melhor lance), azul/violeta (alternativas) e laranja (resposta prevista na principal variante).
+- Controles para mostrar ou ocultar cada camada, sem alterar o tabuleiro original da partida.
+
+### Como usar para estudar
+
+1. Capture o tabuleiro e confira visualmente se as peças foram reconhecidas corretamente.
+2. Confirme o lado a jogar; se ainda não estiver determinado, capture novamente após o próximo lance.
+3. Solicite uma Dica e compare a recomendação com as alternativas.
+4. Observe a resposta prevista do adversário e tente explicar por que ela funciona.
+5. Depois do lance real, capture a nova posição e compare a decisão tomada com a sugestão anterior.
+
+**Atenção à precisão:** FEN informa a posição e metadados como turno, roque e en passant. Uma imagem isolada não revela todos esses dados. O monitor pode inferir o turno comparando capturas, mas pode falhar se a leitura das peças estiver incorreta ou se vários lances ocorrerem entre capturas. A análise do Stockfish é tão correta quanto a posição FEN recebida; portanto, não é correto afirmar que sugestões e análises nunca erram. Confira a posição, o turno e os direitos especiais antes de usar uma avaliação como referência.
+
+O guia completo, incluindo legenda das cores, limitações e proposta de recursos didáticos, está em [docs/GUIA-ANALISADOR-ESTUDOS.md](docs/GUIA-ANALISADOR-ESTUDOS.md).
+
+### Próximas etapas didáticas
+
+O projeto pretende evoluir de um analisador de lances para um treinador: comparação da jogada real com a melhor linha, explicações de erros e ameaças, identificação de aberturas e defesas, exercícios de mates rápidos (incluindo o Mate do Pastor), padrões táticos, finais básicos e um caderno de anotações associado a cada partida e posição. Essas funcionalidades são uma proposta de evolução e não devem ser confundidas com recursos já implementados.
 ## Desenvolvimento
 
 O projeto é um monorepo JavaScript/TypeScript. Os principais diretórios são:

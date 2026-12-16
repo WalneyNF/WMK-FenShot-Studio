@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WMK FenShot - Captura de estudo</title>
+  <link rel="stylesheet" href="./src/capture.css" />
+</head>
+<body>
+  <main>
+    <header><div><strong>WMK FenShot</strong><span>CAPTURA PARA ESTUDO</span></div><button id="close">Fechar</button></header>
+    <p>Arraste sobre a imagem para selecionar uma região. Sem seleção, a tela inteira será salva.</p>
+    <div class="workspace"><canvas id="screen"></canvas></div>
+    <section class="tools">
+      <label>Pasta dentro de Downloads <input id="folder" value="WMK-FenShot" maxlength="80" /></label>
+      <div class="actions"><button id="reset">Tela inteira</button><button id="save" class="primary">Salvar captura</button></div>
+      <small id="status">Selecione uma região ou salve a tela inteira.</small>
+    </section>
+  </main>
+  <script type="module" src="./src/capture.ts"></script>
+</body>
+</html>

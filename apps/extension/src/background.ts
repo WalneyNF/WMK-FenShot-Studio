@@ -8,6 +8,12 @@
 
 import { syncSiteButton } from "./site-access";
 
+// Chrome: keep the monitor in a persistent side panel instead of a popup
+// that disappears as soon as the user returns to the chess page.
+if (chrome.sidePanel?.setPanelBehavior) {
+  void chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => undefined);
+}
+
 const sync = () => void syncSiteButton().catch(() => undefined);
 
 chrome.permissions.onAdded.addListener(sync);

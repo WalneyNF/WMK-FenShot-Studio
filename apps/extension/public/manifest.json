@@ -1,3 +1,4 @@
+﻿
 {
   "manifest_version": 3,
   "default_locale": "en",
@@ -8,7 +9,13 @@
   "minimum_chrome_version": "121",
   "permissions": [
     "activeTab",
-    "scripting"
+    "scripting",
+    "sidePanel",
+    "storage",
+    "downloads"
+  ],
+  "host_permissions": [
+    "<all_urls>"
   ],
   "optional_host_permissions": [
     "https://www.chess.com/*",
@@ -20,8 +27,10 @@
       "background.js"
     ]
   },
+  "side_panel": {
+    "default_path": "monitor.html"
+  },
   "action": {
-    "default_popup": "index.html",
     "default_title": "__MSG_actionTitle__",
     "default_icon": {
       "16": "icons/icon-16.png",
@@ -54,3 +63,4 @@
     }
   }
 }
+
