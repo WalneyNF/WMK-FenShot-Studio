@@ -6,3 +6,12 @@
 .layer-button{font-size:9px;padding:5px 7px;background:#172233;border-color:#34465e;color:#aebfd2;opacity:.72}
 .layer-button.active{opacity:1;border-color:#7890ad;color:#fff;background:#26364b}
 .layer-button:disabled{opacity:.35}
+
+/* Correção de responsividade do painel estreito do Chrome. */
+.live-position{min-width:0;overflow:hidden}
+.live-board{width:min(100%,360px);max-width:100%;flex:none}
+.move-info{grid-template-columns:minmax(0,1fr) minmax(0,.72fr);align-items:start;min-width:0}
+.move-info>div{min-width:0;max-width:100%;overflow:hidden}
+.move-info small{display:block;white-space:normal;overflow-wrap:anywhere}
+.move-info strong{display:block;max-width:100%;font-size:clamp(10px,3.2vw,13px);line-height:1.25;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+#analysis-status,#turn-note,.hint-annotation{max-width:100%;overflow-wrap:anywhere;word-break:normal}

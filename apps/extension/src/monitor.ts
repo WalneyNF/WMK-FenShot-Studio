@@ -438,9 +438,10 @@ async function recognizeLatest() {
       turnIndicator.textContent = "Turno: aguardando lance";
     } else if (positionChanged) {
       detectedTurn = null;
-      lastMoveOutput.textContent = "Mudança detectada; lance não identificado";
+      lastMoveOutput.textContent = "Lance não identificado";
       turnNameOutput.textContent = "Indefinido";
       turnIndicator.textContent = "Turno: não confirmado";
+      hintAnnotation.textContent = "A posição foi atualizada, mas não foi possível isolar um único lance entre as capturas. Capture novamente logo após cada jogada para confirmar o turno.";
     }
     previousPlacement = currentPlacement;
     lastPlacement = currentPlacement;
