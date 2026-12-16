@@ -220,6 +220,28 @@ function squareName(index: number): string {
   return "abcdefgh"[index % 8] + String(8 - Math.floor(index / 8));
 }
 
+function confidenceAtBoardIndex(confidences: number[], boardIndex: number, orientation: "white" | "black"): number {
+  const rank = Math.floor(boardIndex / 8);
+  const file = boardIndex % 8;
+  const sourceIndex = orientation === "black"
+    ? rank * 8 + (7 - file)
+    : (7 - rank) * 8 + file;
+  return confidences[sourceIndex] ?? 0;
+}
+
+function uncertainBoardSquares(confidences: number[], orientation: "white" | "black"): number[] {
+  return confidences.reduce<number[]>((indexes, confidence, sourceIndex) => {
+    if (confidence < 0.7) {
+      const sourceRank = Math.floor(sourceIndex / 8);
+      const file = sourceIndex % 8;
+      indexes.push(orientation === "black"
+        ? sourceRank * 8 + (7 - file)
+        : (7 - sourceRank) * 8 + file);
+    }
+    return indexes;
+  }, []);
+}
+
 function detectLastMove(previous: string, current: string): DetectedMove | null {
   if (!previous) return null;
   const before = expandPlacement(previous);
@@ -429,35 +451,48 @@ async function recognizeLatest() {
     // mas não a usa para inferir lances, turno, FEN ou dicas enquanto houver
     // baixa confiança. A próxima leitura confiável substitui esta prévia.
     if (!result.reliable) {
-      // Nunca substitua uma posição confirmada por peças de baixa confiança.
-      // Se ainda não existe posição válida nesta sessão, exiba uma prévia sem
-      // liberar turno, detecção de lance ou análise do Stockfish.
-      if (!lastPlacement) {
-        const orientedPreview = resolveOrientation(result.placement);
-        const uncertainSquares = (result.confidences || []).reduce<number[]>((indexes, confidence, sourceIndex) => {
-          if (confidence < 0.7) {
-            const rankFromWhiteSide = Math.floor(sourceIndex / 8);
-            const file = sourceIndex % 8;
-            const boardIndex = orientedPreview.orientation === "black"
-              ? rankFromWhiteSide * 8 + (7 - file)
-              : (7 - rankFromWhiteSide) * 8 + file;
-            indexes.push(boardIndex);
-          }
-          return indexes;
-        }, []);
-        renderLiveBoard(orientedPreview.placement, null, null, [], null, uncertainSquares);
-        lastMoveOutput.textContent = "Leitura provisória";
-        turnNameOutput.textContent = "Não confirmado";
+      // A confiança baixa bloqueia FEN/Stockfish, mas não deve bloquear a
+      // comparação visual entre duas capturas consecutivas. Só aceitamos o
+      // destaque quando origem e destino têm confiança individual >= 70%.
+      const orientedPreview = resolveOrientation(result.placement);
+      const previewPlacement = orientedPreview.placement;
+      const previewMove = detectLastMove(previousPlacement, previewPlacement);
+      const moveIsConfident = previewMove !== null &&
+        confidenceAtBoardIndex(result.confidences, previewMove.from, orientedPreview.orientation) >= 0.7 &&
+        confidenceAtBoardIndex(result.confidences, previewMove.to, orientedPreview.orientation) >= 0.7;
+      const positionChanged = previousPlacement !== previewPlacement;
+      const uncertainSquares = uncertainBoardSquares(result.confidences, orientedPreview.orientation);
+
+      if (moveIsConfident && previewMove) {
+        currentDetectedMove = previewMove;
+        detectedTurn = previewMove.nextTurn === "Brancas" ? "w" : "b";
+        lastMoveOutput.textContent = previewMove.text;
+        turnNameOutput.textContent = previewMove.nextTurn;
+        hintAnnotation.textContent = "Último lance detectado por comparação: " + previewMove.text + ". A leitura ainda tem casas incertas; dica e análise continuam bloqueadas.";
+      } else if (!previousPlacement) {
+        currentDetectedMove = null;
+        detectedTurn = null;
+        lastMoveOutput.textContent = "Primeira posição capturada";
+        turnNameOutput.textContent = "Indefinido";
+      } else if (positionChanged) {
+        currentDetectedMove = null;
+        detectedTurn = null;
+        lastMoveOutput.textContent = "Lance não confirmado";
+        turnNameOutput.textContent = "Indefinido";
+        hintAnnotation.textContent = "A posição mudou, mas não consegui confirmar um único lance com confiança nas casas de origem e destino.";
       }
+
+      // O tabuleiro provisório é atualizado para que o usuário veja as peças,
+      // com marcação nas casas de baixa confiança. Não altera lastPlacement.
+      renderLiveBoard(previewPlacement, currentDetectedMove, null, [], null, uncertainSquares);
+      previousPlacement = previewPlacement;
       turnIndicator.textContent = "Leitura não confiável";
       hintButton.disabled = true;
       openStudyButton.disabled = true;
-      hintAnnotation.textContent = "Leitura incerta. Mantive o último tabuleiro confirmado; aguardando uma captura nítida para atualizar lances e turno.";
       analysisStatus.textContent =
-        (lastPlacement ? "Última posição confirmada preservada" : "Prévia inicial, ainda não confirmada") +
-        " · confiança mínima " + (result.minConfidence * 100).toFixed(1) +
+        "Posição provisória comparada · confiança mínima " + (result.minConfidence * 100).toFixed(1) +
         "% · média " + (result.meanConfidence * 100).toFixed(1) +
-        "%. Esta captura não altera a posição nem a detecção de lances.";
+        "%. Lance destacado somente quando origem e destino superam 70%; Stockfish bloqueado até leitura confiável.";
       return;
     }
     const oriented = resolveOrientation(result.placement);
@@ -470,7 +505,8 @@ async function recognizeLatest() {
       if (hintSearching) { sendHintCommand("stop"); hintSearching = false; }
       hintAnnotation.textContent = "Posição atualizada. Clique em Dica para consultar o Stockfish.";
     }
-    currentDetectedMove = move;
+    if (move) currentDetectedMove = move;
+    else if (positionChanged) currentDetectedMove = null;
     if (move) {
       detectedTurn = move.nextTurn === "Brancas" ? "w" : "b";
       lastMoveOutput.textContent = move.text;
