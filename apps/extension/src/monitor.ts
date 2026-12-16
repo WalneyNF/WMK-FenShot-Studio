@@ -412,16 +412,30 @@ async function recognizeLatest() {
     const boardImage = await cropToBoard(latestScreenBlob, crop);
     await showBoardPreview(boardImage, "Tabuleiro localizado. Conferindo a leitura das peças...");
     if (!result.plausible) {
-      analysisStatus.textContent = "Área localizada, mas a leitura das peças ainda não forma uma posição válida. O recorte está visível; tente outra captura.";
+      analysisStatus.textContent = "A região foi localizada, mas a leitura não contém os dois reis. Mantive o último tabuleiro válido; confira o recorte abaixo.";
       return;
     }
-    // Não transformar uma classificação duvidosa em posição oficial.
-    // Mantém a última posição confiável e deixa o recorte bruto disponível
-    // para inspeção; dicas do Stockfish ficam bloqueadas nesta captura.
+    // Exibe a leitura provisória para o usuário nunca ficar sem tabuleiro,
+    // mas não a usa para inferir lances, turno, FEN ou dicas enquanto houver
+    // baixa confiança. A próxima leitura confiável substitui esta prévia.
     if (!result.reliable) {
+      const provisional = resolveOrientation(result.placement).placement;
+      currentDetectedMove = null;
+      hintMove = null;
+      analysisArrows = { best: null, alternatives: [], reply: null };
+      if (hintSearching) { sendHintCommand("stop"); hintSearching = false; }
+      renderLiveBoard(provisional, null);
+      lastMoveOutput.textContent = "Leitura provisória";
+      turnNameOutput.textContent = "Não confirmado";
+      turnIndicator.textContent = "Leitura não confiável";
       hintButton.disabled = true;
+      openStudyButton.disabled = true;
+      hintAnnotation.textContent = "As peças estão visíveis, mas algumas casas têm baixa confiança. Aguarde uma captura mais nítida para habilitar a análise.";
       analysisStatus.textContent =
-        "Tabuleiro localizado, mas as peças não foram reconhecidas com confiança. A posição anterior foi preservada para evitar mostrar um tabuleiro incorreto. O recorte está disponível abaixo.";
+        "Tabuleiro exibido como prévia · confiança mínima " +
+        (result.minConfidence * 100).toFixed(1) + "% · média " +
+        (result.meanConfidence * 100).toFixed(1) +
+        "%. Não use esta leitura para jogar ou analisar ainda.";
       return;
     }
     const oriented = resolveOrientation(result.placement);

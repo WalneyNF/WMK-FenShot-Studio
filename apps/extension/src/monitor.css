@@ -52,3 +52,12 @@ select { width:100%; padding:8px; font-size:12px; }
 .analyze { width:100%; margin-top:6px; }
 footer { padding:10px; text-align:center; }
 a { color:#8ca7c5; font-size:10px; }
+
+
+/* Fluxo vertical explícito: mensagens nunca ocupam a mesma área. */
+.live-position{display:flex;flex-direction:column;gap:7px;overflow:hidden}
+.board-heading,.board-toolbar,.hint-layers,.move-info,.live-board{flex:none}
+.hint-annotation{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-height:2.8em;overflow:hidden;margin:0;padding:0 2px;line-height:1.4}
+.live-board{width:min(100%,300px);height:auto;aspect-ratio:1;flex:none;align-self:center}
+.move-info{width:100%;flex:none;margin-top:2px;padding-top:8px}
+#analysis-status{display:block;position:static;flex:none;min-height:2.7em;margin:0;padding:7px 2px 0;border-top:1px solid #29384c;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
