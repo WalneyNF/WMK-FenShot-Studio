@@ -305,8 +305,9 @@ function addMoveOverlay(from: number, to: number) {
   liveBoard.append(svg);
 }
 
-function renderLiveBoard(placement: string, move: DetectedMove | null = null, hint: { from: number; to: number } | null = null, alternatives: { from: number; to: number }[] = [], reply: { from: number; to: number } | null = null) {
+function renderLiveBoard(placement: string, move: DetectedMove | null = null, hint: { from: number; to: number } | null = null, alternatives: { from: number; to: number }[] = [], reply: { from: number; to: number } | null = null, uncertainSquares: number[] = []) {
   const squares = expandPlacement(placement);
+  const uncertain = new Set(uncertainSquares);
   liveBoard.replaceChildren();
   squares.forEach((piece, index) => {
     const cell = document.createElement("div");
@@ -317,7 +318,16 @@ function renderLiveBoard(placement: string, move: DetectedMove | null = null, hi
       image.src = chrome.runtime.getURL("pieces/Merida/" + color + piece.toLowerCase() + ".svg");
       image.alt = piece;
       image.draggable = false;
+      if (uncertain.has(index)) image.style.opacity = "0.48";
       cell.append(image);
+    }
+    if (uncertain.has(index)) {
+      cell.classList.add("uncertain-square");
+      cell.title = "Peça indicada pelo modelo, mas com baixa confiança";
+      const marker = document.createElement("span");
+      marker.className = "uncertain-piece";
+      marker.textContent = "?";
+      cell.append(marker);
     }
     liveBoard.append(cell);
   });
@@ -419,23 +429,35 @@ async function recognizeLatest() {
     // mas não a usa para inferir lances, turno, FEN ou dicas enquanto houver
     // baixa confiança. A próxima leitura confiável substitui esta prévia.
     if (!result.reliable) {
-      const provisional = resolveOrientation(result.placement).placement;
-      currentDetectedMove = null;
-      hintMove = null;
-      analysisArrows = { best: null, alternatives: [], reply: null };
-      if (hintSearching) { sendHintCommand("stop"); hintSearching = false; }
-      renderLiveBoard(provisional, null);
-      lastMoveOutput.textContent = "Leitura provisória";
-      turnNameOutput.textContent = "Não confirmado";
+      // Nunca substitua uma posição confirmada por peças de baixa confiança.
+      // Se ainda não existe posição válida nesta sessão, exiba uma prévia sem
+      // liberar turno, detecção de lance ou análise do Stockfish.
+      if (!lastPlacement) {
+        const orientedPreview = resolveOrientation(result.placement);
+        const uncertainSquares = (result.confidences || []).reduce<number[]>((indexes, confidence, sourceIndex) => {
+          if (confidence < 0.7) {
+            const rankFromWhiteSide = Math.floor(sourceIndex / 8);
+            const file = sourceIndex % 8;
+            const boardIndex = orientedPreview.orientation === "black"
+              ? rankFromWhiteSide * 8 + (7 - file)
+              : (7 - rankFromWhiteSide) * 8 + file;
+            indexes.push(boardIndex);
+          }
+          return indexes;
+        }, []);
+        renderLiveBoard(orientedPreview.placement, null, null, [], null, uncertainSquares);
+        lastMoveOutput.textContent = "Leitura provisória";
+        turnNameOutput.textContent = "Não confirmado";
+      }
       turnIndicator.textContent = "Leitura não confiável";
       hintButton.disabled = true;
       openStudyButton.disabled = true;
-      hintAnnotation.textContent = "As peças estão visíveis, mas algumas casas têm baixa confiança. Aguarde uma captura mais nítida para habilitar a análise.";
+      hintAnnotation.textContent = "Leitura incerta. Mantive o último tabuleiro confirmado; aguardando uma captura nítida para atualizar lances e turno.";
       analysisStatus.textContent =
-        "Tabuleiro exibido como prévia · confiança mínima " +
-        (result.minConfidence * 100).toFixed(1) + "% · média " +
-        (result.meanConfidence * 100).toFixed(1) +
-        "%. Não use esta leitura para jogar ou analisar ainda.";
+        (lastPlacement ? "Última posição confirmada preservada" : "Prévia inicial, ainda não confirmada") +
+        " · confiança mínima " + (result.minConfidence * 100).toFixed(1) +
+        "% · média " + (result.meanConfidence * 100).toFixed(1) +
+        "%. Esta captura não altera a posição nem a detecção de lances.";
       return;
     }
     const oriented = resolveOrientation(result.placement);

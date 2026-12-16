@@ -11,17 +11,17 @@
       <header><strong>WMK FenShot</strong><span class="tag">CHESSVISION · AO VIVO</span></header>
       <section class="live-position">
         <div class="board-heading"><span class="section-title">Partida reconhecida</span><span id="turn-indicator" class="turn-indicator">Turno: aguardando</span></div>
+        <div id="live-board" class="live-board" aria-label="Tabuleiro reconhecido da partida"></div>
+        <div class="move-info">
+          <div><small>ÚLTIMO LANCE</small><strong id="last-move">Aguardando primeira captura</strong></div>
+          <div><small>VEZ DE</small><strong id="turn-name">Indefinido</strong></div>
+        </div>
         <div class="board-toolbar"><button id="capture-now" class="primary capture-now">♟ Capturar</button><button id="hint-now" class="hint-now" disabled>💡 Dica</button></div>
         <p id="hint-annotation" class="hint-annotation" aria-live="polite">A sugestão do Stockfish aparecerá aqui após reconhecer a posição e o turno.</p>
         <div class="hint-layers" aria-label="Camadas de análise">
           <button id="layer-best" class="layer-button active" type="button" aria-pressed="true">Verde · Melhor</button>
           <button id="layer-alternatives" class="layer-button" type="button" aria-pressed="false">Azul · Alternativas</button>
           <button id="layer-reply" class="layer-button" type="button" aria-pressed="false">Laranja · Resposta</button>
-        </div>
-        <div id="live-board" class="live-board" aria-label="Tabuleiro reconhecido da partida"></div>
-        <div class="move-info">
-          <div><small>ÚLTIMO LANCE</small><strong id="last-move">Aguardando primeira captura</strong></div>
-          <div><small>VEZ DE</small><strong id="turn-name">Indefinido</strong></div>
         </div>
         <p id="analysis-status">Clique em Capturar tabuleiro agora para reconhecer a posição atual.</p>
         <pre id="position" hidden></pre>
