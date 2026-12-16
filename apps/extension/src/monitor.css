@@ -15,3 +15,23 @@
 .move-info small{display:block;white-space:normal;overflow-wrap:anywhere}
 .move-info strong{display:block;max-width:100%;font-size:clamp(10px,3.2vw,13px);line-height:1.25;white-space:normal;overflow-wrap:anywhere;word-break:normal}
 #analysis-status,#turn-note,.hint-annotation{max-width:100%;overflow-wrap:anywhere;word-break:normal}
+
+
+/* Ajuste compacto do painel: mantém o tabuleiro aprovado e elimina texto técnico sobreposto. */
+main{padding:8px;min-width:0}
+.live-position{padding:8px;min-width:0;overflow:hidden}
+.board-heading{flex-wrap:wrap;align-items:center}
+.board-heading .section-title{margin:2px 0;min-width:0}
+.turn-indicator{max-width:100%;white-space:normal;text-align:center}
+.board-toolbar{flex-wrap:wrap}
+.hint-annotation{display:block;min-height:0;max-height:2.8em;overflow:hidden;line-height:1.35;margin:3px 0 6px}
+.hint-layers{gap:4px;margin:2px 0 6px}
+.layer-button{flex:1 1 auto;min-width:0;padding:5px 4px;font-size:9px;white-space:nowrap}
+.live-board{width:min(100%,300px);max-width:300px;margin:5px auto 8px}
+.move-info{grid-template-columns:minmax(0,1fr) minmax(0,.72fr);gap:6px;padding-top:7px}
+.move-info>div{overflow-wrap:anywhere}
+.move-info small{font-size:8px;letter-spacing:.05em}
+.move-info strong{font-size:11px;line-height:1.25;overflow-wrap:anywhere}
+#analysis-status{font-size:10px;line-height:1.35;margin:7px 0 0;overflow-wrap:anywhere}
+#position[hidden]{display:none!important}
+#turn-note{display:none!important}

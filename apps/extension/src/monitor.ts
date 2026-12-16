@@ -451,7 +451,7 @@ async function recognizeLatest() {
       "FEN (peças): " + lastPlacement + "\n" +
       "Confiança mínima: " + (result.minConfidence * 100).toFixed(1) + "%\n" +
       "Confiança média: " + (result.meanConfidence * 100).toFixed(1) + "%";
-    positionOutput.hidden = false;
+    positionOutput.hidden = true;
     await chrome.storage.local.set({ wmkStudyPlacement: lastPlacement });
     openStudyButton.disabled = false;
     analysisStatus.textContent = result.reliable
